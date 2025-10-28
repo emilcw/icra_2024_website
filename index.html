@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Autonomous 3D Exploration in Large-Scale Environments with Dynamic Obstacles - Emil Wiman">
+  <meta name="description" content="Autonomous 3D exploration in large-scale environments with dynamic obstacles. ICRA 2024 paper by Emil Wiman, Ludvig Widén, Mattias Tiger, and Fredrik Heintz.">
+  <meta name="keywords" content="robotics, autonomous exploration, 3D exploration, dynamic obstacles, ICRA, motion planning, UAV">
+  <meta name="author" content="Emil Wiman">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="Swedish">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Emil Wiman - Research">
+  <meta property="og:title" content="Autonomous 3D Exploration in Large-Scale Environments with Dynamic Obstacles">
+  <meta property="og:description" content="Autonomous 3D exploration in large-scale environments with dynamic obstacles. ICRA 2024 paper.">
+  <meta property="og:url" content="https://emilwiman.com/icra-2024">
+  <meta property="og:image" content="https://emilwiman.com/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Autonomous 3D Exploration - ICRA 2024 - Research Preview">
+  <meta property="article:published_time" content="2024-06-01T00:00:00.000Z">
+  <meta property="article:author" content="Emil Wiman">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="robotics">
+  <meta property="article:tag" content="manipulation">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@EmilWiman">
+  <meta name="twitter:creator" content="@EmilWiman">
+  <meta name="twitter:title" content="Autonomous 3D Exploration in Large-Scale Environments with Dynamic Obstacles">
+  <meta name="twitter:description" content="Autonomous 3D exploration in large-scale environments with dynamic obstacles. ICRA 2024 paper.">
+  <meta name="twitter:image" content="https://emilwiman.com/static/images/social_preview.png">
+  <meta name="twitter:image:alt" content="Autonomous 3D Exploration - ICRA 2024 - Research Preview">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="Autonomous 3D Exploration in Large-Scale Environments with Dynamic Obstacles">
+  <meta name="citation_author" content="Wiman, Emil">
+  <meta name="citation_author" content="Widen, Ludvig">
+  <meta name="citation_author" content="Tiger, Mattias">
+  <meta name="citation_author" content="Heintz, Fredrik">
+  <meta name="citation_publication_date" content="2024">
+  <meta name="citation_conference_title" content="IEEE International Conference on Robotics and Automation">
+  <meta name="citation_pdf_url" content="https://emilwiman.com/static/pdfs/paper.pdf">
+  
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>Autonomous 3D Exploration in Large-Scale Environments with Dynamic Obstacles - ICRA 2024</title>
+  
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+  
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+  
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+  
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Autonomous 3D Exploration in Large-Scale Environments with Dynamic Obstacles",
+    "description": "Autonomous 3D exploration in large-scale environments with dynamic obstacles. Presented at ICRA 2024.",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Emil Wiman",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Linköping University"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Ludvig Widén",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Linköping University"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Mattias Tiger"
+      },
+      {
+        "@type": "Person",
+        "name": "Fredrik Heintz"
+      }
+    ],
+    "datePublished": "2024-06-01",
+    "publisher": {
+      "@type": "Organization",
+      "name": "IEEE International Conference on Robotics and Automation"
+    },
+    "url": "https://emilwiman.com/icra-2024",
+    "image": "https://emilwiman.com/static/images/social_preview.png",
+    "keywords": ["robotics", "autonomous exploration", "3D exploration", "dynamic obstacles", "motion planning", "UAV"],
+    "abstract": "This paper addresses the challenge of autonomous 3D exploration in large-scale environments with dynamic obstacles. We propose a novel approach that efficiently explores unknown environments while avoiding static and dynamic obstacles.",
+    "citation": "@INPROCEEDINGS{10610996, author={Wiman, Emil and Widén, Ludvig and Tiger, Mattias and Heintz, Fredrik}, booktitle={2024 IEEE International Conference on Robotics and Automation (ICRA)}, title={Autonomous 3D Exploration in Large-Scale Environments with Dynamic Obstacles}, year={2024}, pages={2389-2395}, doi={10.1109/ICRA57147.2024.10610996}}",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mainEntity": {
+      "@type": "WebPage",
+      "@id": "https://emilwiman.com/icra-2024"
+    },
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Autonomous exploration"
+      },
+      {
+        "@type": "Thing", 
+        "name": "Motion planning"
+      }
+    ]
+  }
+  </script>
+  
+  <!-- Website/Organization Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Emil Wiman - Research",
+    "url": "https://emilwiman.com",
+    "logo": "https://emilwiman.com/static/images/favicon.ico",
+    "sameAs": [
+      "https://twitter.com/EmilWiman",
+      "https://github.com/emilwiman",
+      "https://www.linkedin.com/in/emilwiman/"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Autonomous 3D Exploration in Large-Scale Environments with Dynamic Obstacles</h1>
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem 4rem; margin-bottom: 1.5rem;">
+              <div style="flex: 0 1 auto; text-align: center;">
+                <div style="font-size: 1.4rem; font-weight: 700; letter-spacing: 0.01em;">
+                  <a href="https://liu.se/medarbetare/emiwi87" target="_blank">Emil Wiman</a>
+                </div>
+              </div>
+              <div style="flex: 0 1 auto; text-align: center;">
+                <div style="font-size: 1.4rem; font-weight: 700; letter-spacing: 0.01em;">
+                  <a href="https://www.linkedin.com/in/ludvigwiden/" target="_blank">Ludvig Widén</a>
+                </div>
+              </div>
+              <div style="flex: 0 1 auto; text-align: center;">
+                <div style="font-size: 1.4rem; font-weight: 700; letter-spacing: 0.01em;">
+                  <a href="https://liu.se/medarbetare/matti23" target="_blank">Mattias Tiger</a>
+                </div>
+              </div>
+              <div style="flex: 0 1 auto; text-align: center;">
+                <div style="font-size: 1.4rem; font-weight: 700; letter-spacing: 0.01em;">
+                  <a href="https://liu.se/medarbetare/frehe08" target="_blank">Fredrik Heintz</a>
+                </div>
+              </div>
+            </div>
+            
+            <div style="font-size: 1.1rem; color: #475569; margin-bottom: 0.75rem; font-weight: 700;">
+              Reasoning and Learning Lab, Artificial Intelligence and Integrated Computer Systems, Linköping University
+            </div>
+            
+            <div style="font-size: 0.95rem; margin-top: 0.75rem; color: #10b981; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">
+              Accepted to ICRA 2024
+            </div>
+
+                  <div class="column has-text-centered">
+                    <div class="publication-links">
+                      <span class="link-block">
+                        <a href="static/pdfs/paper.pdf" target="_blank"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                          <i class="fas fa-file-pdf"></i>
+                        </span>
+                        <span>Paper</span>
+                      </a>
+                    </span>
+
+                    <span class="link-block">
+                      <a href="https://github.com/LudvigWiden/daeplanner" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fab fa-github"></i>
+                      </span>
+                      <span>Code</span>
+                    </a>
+                  </span>
+
+                  <span class="link-block">
+                    <a href="https://www.youtube.com/watch?v=uFQ_ha519sk" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                    </span>
+                    <span>Video</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2310.17977" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+
+                <span class="link-block">
+                  <a href="https://ieeexplore.ieee.org/document/10610996" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-ieee"></i>
+                  </span>
+                  <span>IEEE</span>
+                </a>
+              </span>
+            </div>
+            
+            <!-- Social Links -->
+            <div style="margin-top: 1.5rem; text-align: center;">
+              <a href="https://www.linkedin.com/in/emilwiman/" target="_blank" class="icon-link" title="LinkedIn" style="font-size: 28px; color: #64748b;">
+                <i class="fab fa-linkedin"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Teaser video-->
+<section class="hero teaser" style="margin-top: -3rem;">
+  <div class="container is-max-desktop">
+    <div class="hero-body">    
+      <div style="border: 8px solid #1e293b; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); overflow: hidden; background: #1e293b;">
+        <video poster="" id="tree" autoplay controls muted loop height="100%" preload="metadata" style="display: block; width: 100%;">
+          <source src="static/videos/banner_video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End teaser video -->
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Exploration in dynamic and uncertain real-world
+            environments is an open problem in robotics and it constitutes
+            a foundational capability of autonomous systems operating
+            in most of the real-world. While 3D exploration planning
+            has been extensively studied, the environments are assumed
+            static or only reactive collision avoidance is carried out. We
+            propose a novel approach to not only avoid dynamic obsta-
+            cles but also include them in the plan itself, to deliberately
+            exploit the dynamic environment in the agent’s favor. The
+            proposed planner, Dynamic Autonomous Exploration Planner
+            (DAEP), extends AEP to explicitly plan with respect to dynamic
+            obstacles. Furthermore, addressing prior errors within AEP
+            in DAEP has resulted in enhanced exploration within static
+            environments. To thoroughly evaluate exploration planners in
+            such settings we propose a new enhanced benchmark suite with
+            several dynamic environments, including large-scale outdoor
+            environments. DAEP outperforms state-of-the-art planners in
+            dynamic and large-scale environments and is shown to be more
+            effective at both exploration and collision avoidance.          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+
+
+<!-- Paper poster -->
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title">Poster</h2>
+
+      <iframe src="static/pdfs/poster.pdf" width="100%" height="550">
+          </iframe>
+        
+      </div>
+    </div>
+  </section>
+<!--End paper poster -->
+
+<!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@INPROCEEDINGS{10610996,
+  author={Wiman, Emil and Widén, Ludvig and Tiger, Mattias and Heintz, Fredrik},
+  booktitle={2024 IEEE International Conference on Robotics and Automation (ICRA)}, 
+  title={Autonomous 3D Exploration in Large-Scale Environments with Dynamic Obstacles}, 
+  year={2024},
+  volume={},
+  number={},
+  pages={2389-2395},
+  keywords={Three-dimensional displays;Autonomous systems;Benchmark testing;Planning;Collision avoidance;Robots},
+  doi={10.1109/ICRA57147.2024.10610996}}</code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  </body>
+  </html>
